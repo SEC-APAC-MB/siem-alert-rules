@@ -1,5 +1,5 @@
 # Zeek SIEM Alert Rules — generated-remote-code-execution
-# Auto-generated: 2026-10-07T04:05:05.400729Z
+# Auto-generated: 2026-09-15T04:05:04.031800Z
 # Load in local.zeek: @load ./generated-remote-code-execution
 
 signature ZK-REMOTE-CODE-EXECUTION-003 {
@@ -105,32 +105,4 @@ signature ZK-REMOTE-CODE-EXECUTION-004 {
 	dst-port = { 80 443 8080 8443 }
 	http-request /.*((powershell|cmd\.exe|bash|python|perl|ruby)).*/ regex
 	event "CVE-2026-85706 — Community Edition and Enterprise Edition Exploitation"
-}
-
-signature ZK-REMOTE-CODE-EXECUTION-014 {
-	ip-proto tcp
-	dst-port = { 80 443 8080 8443 }
-	http-request /.*((login|auth|password|passwd)).*/ regex
-	event "CVE-2026-86218 — N-central Exploitation"
-}
-
-signature ZK-REMOTE-CODE-EXECUTION-002 {
-	ip-proto tcp
-	dst-port = { 80 443 8080 8443 }
-	http-request /.*((powershell|cmd\.exe|bash|python|perl|ruby)).*/ regex
-	event "CVE-2026-94127 — BIG-IP APM Exploitation"
-}
-
-signature ZK-REMOTE-CODE-EXECUTION-006 {
-	ip-proto tcp
-	dst-port = { 80 443 8080 8443 }
-	http-request /.*((powershell|cmd\.exe|bash|python|perl|ruby)).*/ regex
-	event "CVE-2026-85102 — Multiple Products Exploitation"
-}
-
-signature ZK-REMOTE-CODE-EXECUTION-017 {
-	ip-proto tcp
-	dst-port = { 80 443 8080 8443 }
-	http-request /.*((powershell|cmd\.exe|bash|python|perl|ruby)).*/ regex
-	event "CVE-2026-42018 — Artifactory Exploitation"
 }
